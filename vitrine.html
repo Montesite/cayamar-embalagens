@@ -100,7 +100,7 @@
     .nav-cta svg { width: 15px; height: 15px; fill: currentColor; }
     .nav-cta:hover { background: var(--primary-dark); transform: translateY(-1px); }
 
-    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; background: none; border: none; cursor: pointer; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: none; border: none; cursor: pointer; flex-shrink: 0; }
     .hamburger span { width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: transform var(--tr), opacity var(--tr); }
     .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
@@ -113,7 +113,8 @@
       transition: max-height 0.35s ease;
       border-bottom: 1px solid var(--gray-200);
     }
-    #navMenu.open { max-height: 420px; }
+    #navMenu.open { max-height: calc(100vh - var(--header-h)); max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; }
+    @media (min-width: 1024px) { #navMenu { display: none; } }
     #navMenu a {
       display: block; padding: 14px 24px;
       font-size: 0.85rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase;
@@ -125,7 +126,7 @@
 
     /* ══════════ IFRAME VITRINE ══════════ */
     #vitrine-wrapper {
-      position: fixed; top: var(--header-h); left: 0; right: 0; bottom: var(--badge-h);
+      position: fixed; top: var(--header-h); left: 0; right: 0; bottom: calc(var(--badge-h) + env(safe-area-inset-bottom, 0px));
       width: 100%;
     }
     #vitrine-frame {
@@ -136,10 +137,10 @@
     /* ══════════ BADGE INFERIOR ══════════ */
     #vitrine-badge {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
-      height: var(--badge-h);
+      height: calc(var(--badge-h) + env(safe-area-inset-bottom, 0px));
       background: linear-gradient(135deg, var(--navy) 0%, var(--primary-dark) 100%);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 1.5rem; gap: 12px;
+      padding: 0 1.5rem env(safe-area-inset-bottom, 0px); gap: 12px;
       border-top: 2px solid var(--secondary);
     }
     .badge-back {
@@ -183,10 +184,14 @@
     }
     @media (max-width: 599px) {
       :root { --badge-h: 58px; }
-      #vitrine-badge { padding: 0 1rem; }
+      #vitrine-badge { padding: 0 1rem env(safe-area-inset-bottom, 0px); }
       .badge-back { padding: 0.4rem 0.85rem; font-size: 0.66rem; }
       .badge-wa { padding: 0.4rem 0.85rem; font-size: 0.66rem; }
       .badge-back span { display: none; }
+    }
+    @media (max-width: 420px) {
+      .badge-brand { display: none; }
+      #vitrine-badge { justify-content: space-between; }
     }
     @media (max-width: 420px) {
       .badge-brand { display: none; }
